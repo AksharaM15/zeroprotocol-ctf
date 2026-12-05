@@ -1,0 +1,11 @@
+#theapproach
+
+in this when we open the file case.json we got to know that there are four rooms..A,B,C,D..
+For a closed walk, you XOR the flip bits of the joins in traversal order. An odd result means the walk reverses orientation. 
+Walk W1 (A → B → C → D → A) uses e1, e2, e3, e4:
+0 ⊕ 1 ⊕ 0 ⊕ 0 = 1, which is odd, so W1 reverses orientation.
+
+Walk W2 (A → B → A) uses e1, e1:
+0 ⊕ 0 = 0, which is even, so W2 preserves orientation. It is a sanity check, or a decoy. Any walk that goes out and back along the same join XORs that bit with itself, so it always cancels to 0 whatever the flip value is.
+now only beta shows 1 all other are 0.
+so BETA is only which make XOR odd..therefore we get the flag...
