@@ -1,0 +1,7 @@
+##the approach 
+this qn was pretty simple..we just have to understdand from basis file that
+X means logical bit=detector bit
+Z means logical bit =detector bit xor 1 
+
+in second file named outcomes we are given values such t1-X-0  the last one is detector bit..
+and for all eight cases find logical bit and convert to hexadecimal and you will get the flag..
