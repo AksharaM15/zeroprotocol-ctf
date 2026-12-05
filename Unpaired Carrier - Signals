@@ -1,0 +1,10 @@
+##the_approach 
+so yeah a bit lenghthy process challenge but quite easy...
+what we have to do is from sessions.csv check out the slot 0 and note the id...
+for every capture or id we have to do:
+1.Find the calibration pulses. These are the two samples with amplitude 5. They mark where the message starts.
+2.Find the first data sample. 
+and then Read 8 samples
+3.Map amplitudes to bits. 4.Amplitude 2 is 0 and amplitude 6 is 1. The first sample read is the most significant bit.
+after that we have to check which capture/id is accepted and then from sessions files we have to do capture..
+.after  we got both reciver a and b...we have to xor those numbers and convert into text
