@@ -1,0 +1,6 @@
+#theapproach
+in this challenge we need to understand the three terms contracts,memory,quorum...and make table with all branch id an check which id passess all the cases..
+contracts=there should be no branch and parent same  and also no restore source
+memory=at least 5 of 8 original blocks retained and nothing should be superseded
+quorum=A signature that has a parent signature is a copy and counts once with its parent.In total they should have 4 total signatures..
+and if all the cases passes that is our answer
