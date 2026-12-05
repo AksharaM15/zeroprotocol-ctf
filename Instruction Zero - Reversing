@@ -1,0 +1,8 @@
+##the approach 
+this challenge was quite simple.. with readme.md (file given) and boot.txt we understood the rules.
+bank can boot only if:
+its checksum is OK, and
+its marker says C0MMIT in full (all 6 letters).
+If the bank fails, the device goes back to the last good bank.
+There is one more rule: even a full marker isn't enough. The device must also save a "boot worked" acknowledgment, and none exists here.
+there are two banks A(v12) and B(v13).In A it shows full commit but no in b..coverting A hexdecimal into text gives us the flag...
