@@ -25,3 +25,6 @@ Chenging even the slightest of thing in the record will change the merkle root. 
 
 ## Learning
 
+- use of SHA256 hash
+- working and the usage of merkle tree
+- Avalanche effect - Small change in the record, big impact on the merkle root
