@@ -21,7 +21,7 @@ Chenging even the slightest of thing in the record will change the merkle root. 
 1. eleiminate and then shortlist the options out of the 4 possibilities according to the hint.
 2. check the remaining possibilities with the sibling hashes using check.py.
    cmd: python check.py <possibility> <sibling_0> <sibling_1>
-3. if the possibility we chose is coreect we will get the flag in the format BOOT0{} which isto be changed to flag{} for he final submission, else if the chosen possibility is wrong we will grt proof rejected 
+3. if the possibility we chose is coreect we will get the flag in the format BOOT0{} which isto be changed to flag{} for he final submission, else if the chosen possibility is wrong we will get proof rejected 
 
 ## Learning
 
