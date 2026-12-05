@@ -1,1 +1,27 @@
+# Salt Ledger
+
+Category : Cryptography
+
+## Challenge Description
+
+To find the ledger entry which has secretly changed after the original data was published using thre provided files.
+
+## What can we get from the challenge files
+
+- Three unchanged records.
+- 4 possibilities of the changed record.
+- Original Merkle root.
+- 2 sibling hashes for the echanged value.
+- A hint regarding the problem in cas-notes.txt.
+
+## Approach
+
+Every record is converted into SHA-256 hash, these hashes are then combined into a merkle tree, profucing one final hash called the Merkle root.
+Chenging even the slightest of thing in the record will change the merkle root. Considering this I did the following:
+1. eleiminate and then shortlist the options out of the 4 possibilities according to the hint.
+2. check the remaining possibilities with the sibling hashes using check.py.
+   cmd: python check.py <possibility> <sibling_0> <sibling_1>
+3. if the possibility we chose is coreect we will get the flag in the format BOOT0{} which isto be changed to flag{} for he final submission, else if the chosen possibility is wrong we will grt proof rejected 
+
+## Learning
 
