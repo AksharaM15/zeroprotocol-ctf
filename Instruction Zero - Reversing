@@ -1,8 +1,16 @@
-##the approach 
-this challenge was quite simple.. with readme.md (file given) and boot.txt we understood the rules.
-bank can boot only if:
-its checksum is OK, and
-its marker says C0MMIT in full (all 6 letters).
-If the bank fails, the device goes back to the last good bank.
-There is one more rule: even a full marker isn't enough. The device must also save a "boot worked" acknowledgment, and none exists here.
-there are two banks A(v12) and B(v13).In A it shows full commit but no in b..coverting A hexdecimal into text gives us the flag...
+##The approach 
+first read the file brief.md by which we get to know that we can get value of A,B and bank from boot.csv to follow further instructions we need to go to sealed.csv...where we get op code to run and operand but inorder to find mappings we opened relay and callibration..
+there are already given abt the all eight airthmetic operations...
+so basically the engine has two byte registers, A and B. Each instruction is (opcode 0–7, operand X). There are six banks, and each bank maps the 8 opcodes to the 8 operations (LOAD, ADD, XOR, SWAP, ROTATE, MIX, STASH, TRACE), each used exactly once.....
+Filtering each bank with calibration and then double check using relay.csv..since in callibration we can have multiple mapping since last two digits are only there
+we performed 8 operation on every code to get that
+Also it uses ROTL8 means rotating the 8-bit value left by one position.
+The next bank is determined by:
+next_bank = (current_bank + 1 + (A AND 3) + (B >> 6)) mod 6
+Here, >> 6 represents a right shift of B by six positions.
+then after doing mathematcis we convert numbers into hexadecimal.
+
+##what we learnt
+1.modular operation
+2.wrapping and rotation
+3.verfication with second source
