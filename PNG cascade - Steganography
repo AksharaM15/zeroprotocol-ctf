@@ -1,1 +1,21 @@
+# PNG Cascade – Steganography
 
+## What we got from the challenge files?
+
+After extracting and readimg the zip , I concluded:
+
+1. carrier.png – PNG image containing hidden data.
+2. key.txt – Repeating XOR key.
+
+## Approach
+
+1. Tested all three color planes with both scan orders and bit-packing orders.
+2. Found that the green plane, column-major scan, and MSB-first packing produced the NBCAL calibration marker.
+3. Removed the 5-byte marker and decoded the remaining data using a rate-3 repetition code with majority voting.
+4. Packed the recovered bits into bytes and XORed them with the repeating key.
+5. Decompressed the resulting GZIP data to recover the flag.
+
+## What I learnt
+- PNG LSB steganography.
+- Repetition-code error correction.
+- XOR decryption and GZIP decompression.
