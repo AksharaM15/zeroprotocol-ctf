@@ -1,0 +1,21 @@
+##theapproach
+step 1: Look at the program
+I ran `strings` on the file. It showed three useful messages: `usage: %s <key>`, `rejected` and `accepted`. 
+So the program takes one argument and checks it. The real work is in how it checks.
+Step 2: Read the code
+I used `objdump -d` to see the assembly of the check. In simple words, it does this:
+1. It checks that the key is **exactly 25 characters long
+2. For each character `i` (`0–24`), it does the following thing 
+     XOR `K[i]` → rotate left (`i % 8`) → XOR `0xa5` → add 7 * i
+     Then it checks if the result equals `T[i]`.
+3. If all 25 characters match, it prints `accepted`.
+The two tables are stored inside the file:
+- `T` (the target bytes) is at offset `0x2040`, 25 bytes.
+- `K` (the XOR key bytes) is at offset `0x2080`, 25 bytes.
+step 3: Do it backwards
+Every operation in the check can be undone. We know the final answer `T[i]`, so we go backwards through the steps in reverse order:
+with the help of ai we found a script and used that...
+ Program does and  We do (reverse) 
+after python script we got the flag
+
+
