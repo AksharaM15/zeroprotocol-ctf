@@ -1,0 +1,25 @@
+# The Decoy That Scored – Forensics/Cryptography
+
+## What we got from the challenge file?
+
+After extracting and reading the zip file I concluded:
+
+1. README.md – Challenge description and instructions.
+2. matrix.csv – A 100 × 100 byte matrix.
+3. matrix_row_parity.csv – Recorded XOR values for each row.
+4. lcg.txt – Modulus and five consecutive LCG outputs.
+5. blob.b64 – Base64-encoded, gzip-compressed data.
+
+## Approach
+
+1. I calculated the XOR of every row in matrix.csv and then compared it with the recorded parity values. Row 33 had a mismatch, giving Token A.
+2. I used the five consecutive LCG outputs to recover the generator parameters using modular arithmetic. Then I calculated the next output, 908095735, giving Token B.
+3. I decoded blob.b64 from Base64 and decompressed it using gzip. The extracted text was spindle-272b5c, giving Token C.
+4. I combined all three tokens in the required order and calculated the SHA-256 hash.
+
+## what I learnt
+
+1. Detecting corrupted data using XOR parity.
+2. Recovering LCG parameters using modular arithmetic.
+3. Decoding Base64 and decompressing gzip data.
+4. Combining multiple tokens and generating SHA-256 hashes.
