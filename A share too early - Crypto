@@ -17,11 +17,11 @@ To recover the secret belonging to the rotation active during the incident time 
 
 ## Approach
 
-1. I matched the incident time with the times in rotation-notices.txt finding that Epoch 3 was active during the incident time,
+1. I matched the incident time with the times in rotation-notices.txt finding that Epoch 3 was active during the incident time.
 2. Then I chose S-11 and S-12 as they fall in b/w the timestamp of epoch 3.
 3. Then I found the secrest s usimg the formula in field.md.
 4. Then I found the hash of s using cmd : printf '<s>' | sha256sum and then compare the output with the sha256 commitn=ment in rotation-notices.txt.
-5. If both hashes match then submit the flag as flag{<S>}.
+5. If both hashes match then submit the flag as flag{<s>}.
 
 ## Learnings
 
