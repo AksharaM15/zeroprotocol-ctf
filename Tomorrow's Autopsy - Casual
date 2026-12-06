@@ -1,1 +1,27 @@
+# Tomorrow's Autopsy
 
+Category: Logic (Cause Differentiation/Probe Selection)
+
+## Challenge Description
+
+To find the correct probe that can differentiate b/w its causes
+
+## What can we get from the challenge file
+
+- README.md – Challenge description
+- model.json – Contains the available probes (K and Q), observations under causes A and B, and their next states.
+
+## Approach
+
+1. First, I chose a probe from K and Q, that produces different observations for causes A and B.
+2. Then, I compared the predicted observations of both probes under the two possible causes.
+   - For probe K, A -> Amber & B -> Blue. As both observations are different, this probe could distinguish between the two causes.
+   - For probe Q, A=B=Q. Therefore, it could not help distinguish between them.
+6. So, I selected probe K.
+
+## Learnings
+
+- Understanding to distinguish between two possible causes.
+- Comparing predicted observations under different conditions.
+- Understanding incident simulations.
+- Learning to make decisions using available evidence.
