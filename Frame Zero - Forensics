@@ -1,0 +1,36 @@
+## Frame Zero
+
+Category : Forensics
+
+Recover the precise WebP byte data which was recognised in the shutter acknowledge receipt. An image or re-export is insufficient. The flag is the SHA-256 hash of the recovered data.
+
+## Information in the challenge file
+
+README.txt – Challenge and submission information.
+dispatch.json – Shutter acknowledge receipt (with UTC timestamp and tolerance).
+clock_anchors.csv – Camera ticks and UTC conversions, separated by boot.
+controller_notes.txt – Information regarding data logging, XOR-delta data exports and tick rollover.
+bank0.raw, bank1.raw, bank2.raw – Physical data logs (32 byte header and 2048 byte data).
+factory_selftest.raw – Pattern data used to establish lane connections.
+index.sqlite.acquired and index.sqlite-wal.acquired – Data log index and corrupted WAL.
+page_pool.bin – Quarter page sections of several iterations of index pages.
+
+## Method
+
+I converted the receipt timestamp using the clock_anchors.csv. Camera ticks occur every 1.001ms and roll over on a 16-bit basis. For boot b-c6a9, tick 63000 equates to 10:11:54.708464. Therefore tick 3000 is precisely 10:12:00.250000 – the timestamp of the receipt. Data logs from other boots do not lie within the tolerance.
+I analysed the WAL frame check-sums. Some frames (0, 2, 10-12, 14, 15, 17, 22, 23) were corrupt or had incorrect check-sums. All sections in page_pool.bin have good CRCs. For each corrupt frame I tested all section permutations to find the one which shared the same check-sum as the frame. This allowed me to reconstruct the missing data log index and extent tables. The corresponding data log (b-c6a9, tick 3000) has 13 extents. These are XOR-deltas from data log (b-c6a9, tick 1000), which in turn is a delta from data log (bank0.raw, tick 64000).
+I analysed the data logs. Each has a header containing stripe, epoch, lane and state information, plus data and header CRCs. Around 130 data logs have good data CRCs but poor header CRCs and so were discounted. Only state 0xA5 data logs could be used.
+factory_selftest.raw showed that each stripe comprises 10 lanes (6 data and 4 check). The check lanes are generated using linear algebra in GF(256) using polynomial 0x11d. Lane sequence also varies per stripe.
+For each stripe in the 3 data logs I tested all 10 lane sequences and all existing lane versions. Lanes without a suitable version were treated as erasures. Each permutation was analysed using the check equations. For each stripe there was one suitable permutation. CRC good, but old, lane versions failed these tests.
+Data log data lanes were merged in sequence for each extent. The final data lane was then truncated to the appropriate length. XOR-deltas were then sequentially applied. Gaps in the base data log were XORed with 0s.
+I verified my data. It formed a good RIFF/WEBP file with a length value corresponding to the data length. All chunks (VP8X, ICCP, VP8, XMP) could be fully analysed. The data decodes to form a 2000x1270 image.
+I then determined the SHA-256 hash of the precisely recovered data. My flag was therefore flag{}.
+
+## Key points
+
+Whilst images may appear identical, data logs in the same delta sequence will both decode well. It is the clock synchronisation which determines which data log is accurate.
+Both WAL frame check-sums and section CRCs are used to verify data integrity. The appropriate section permutation is selected by matching frame check-sums.
+Even old data may have a good data CRC. All available check equations must be analysed to establish the correct data log version.
+Inaddition to data CRCs, analyse header CRCs. Data logs with poor header CRCs should not be used, despite possibly good data CRCs.
+The self test file is fundamental in ascertaining how lanes are connected. Actual data then verifies the lane sequence variation.
+GF(256) erasure decoding and the data restoration processes implemented by forensic software.
