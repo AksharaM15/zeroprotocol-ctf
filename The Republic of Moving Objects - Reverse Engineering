@@ -1,0 +1,16 @@
+##theapproach
+The Problem
+We have got logistics program managing 8 cargo items, 8 shipments, and 8 routing slots. One "protected" shipment needs to reach a
+special destination called VAULT, but its assigned slot doesn't route there.
+Routing slots don't track which cargo item they belong to. Instead,
+each slot only remembers a fixed bay position number saved during setup 
+and never updates it. When you dispatch a slot, it ships whatever cargo happens to be sitting at that position right now.
+1. Spot the swap:
+The slot routing to VAULT pointed to bay position 4 (an ordinary cargo item), while the protected 
+cargo sat at position 3 ( wrong destination)
+2. Swap positions 3 and 4:
+the protected cargo sat in the VAULT slot's position.
+3. Dispatch from highest position to lowest:
+Removing an item from the bay shifts everything after it down by one (just like deleting from a list). 
+4. Verify:
+Every shipment landed at its correct address, including the protected cargo at VAULT.
