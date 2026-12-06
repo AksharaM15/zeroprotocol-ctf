@@ -1,0 +1,18 @@
+##theapproach
+We're given a crashed tiny filesystem (journal, directory, block copies, and seals). 
+A file was deleted and recreated, and some logs are incomplete or fake. 
+ 1. Find Out What Really Happened
+A journal entry only counts if it was safely saved:
+* It must be at or below the **global fence (109) AND its lane limit (A=103,B=104,C=106).
+* Any create must also have a matching directory entry (otherwise it crashed halfway).
+Filtering out the journal with those rules gives the true timeline..
+ 2. Pick the Right Block Copies
+Each of the 4 blocks has two copies (P and Q). 
+we have to keep only the copy that:
+* Is marked durable
+* Matches the block seal
+Joining those 4 valid blocks in logical order gives the encrypted file.
+ 3. Decrypt the Flag
+* XOR all the key shares stored in the seals to build the key pad.
+* XOR that pad with the joined block data to get the plaintext 
+
