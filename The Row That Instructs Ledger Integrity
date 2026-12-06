@@ -1,0 +1,11 @@
+#theapproach
+I analyze ledger.csv with a proper CSV reader(ai chat bot help), so quoted memos containing commas or newlines don't shift columns. 
+It has 2,000 rows, already in ascending id order.
+For each row in order, I checked three things:
+balance_after equals the previous balance plus credit minus debit, with the first row starting from 0.
+The balance is never negative.
+sig equals the SHA-256 of id|debit|credit|balance_after.
+Rows T00000 through T01199 all pass. T01200 is the first failure: 
+its balance_after is 54941, which doesn't match the running balance.
+Its signature is valid, so only the balance continuity check fails.
+
