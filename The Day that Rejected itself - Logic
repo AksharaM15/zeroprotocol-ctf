@@ -1,6 +1,6 @@
 # The Day That Rejected Itself
 
-**Category:** Logic (State Transition / Consistency Verification)
+category: Logic (Transition and consistency Verification)
 
 ## Challenge Description
 
@@ -21,10 +21,6 @@ To reconstruct the instruction that survives the self-consistent history by chec
 5. H-B was invalid because it used `S0 → S2 → S2`, which does not follow the expected transition for HOLD-7. Receipt R1 helped identify the incorrect transition.
 6. I also checked the other instructions against their transition rules and the sealed instruction list.
 7. The intended answer was **HOLD-7**.
-
-## Flag
-
-`flag{HOLD_7}`
 
 ## Learnings
 
