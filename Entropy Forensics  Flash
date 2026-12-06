@@ -1,0 +1,16 @@
+#theapproach
+from readme we understood Recover the exact `cam0_capture.mp4` from the `TAMPER_SENSOR_TRIPPED` 
+event (checkpoint `59d65982ab8b5a84`) and submit its SHA-256.
+## How I Solved It
+1. Fix the chip order: The EEPROM reveals the chips are swapped—`CE0` is in `nand_chip1` and 
+`CE1` is in `nand_chip0`. Interleaving them the wrong way gives garbage.
+2. Repair bit errors: Only 56 pages differ between the two NAND reads. For each 512-byte chunk,
+I checked its BCH error-correction code (ECC):
+* If one read passed ECC, I used it.
+* If both failed, I treated the differing bits as unknowns and solved for which ones to flip to make the ECC pass 
+3. Rebuild the UBI volumes:Skip the 8 factory-bad blocks and throw out decoy blocks 
+4.Parse the 4 UBIFS snapshots: Using a small parser that checks every node CRC, the sequence numbers split cleanly into 4 snapshots:
+* Snapshots 1–3: Contain `checkpoint.json` and `cam0_capture.mp4`.
+* Snapshot 4: Post-purge state (video deleted).
+5. Match and hash:Snapshot 3 matches the tamper checkpoint (`59d65982ab8b5a84`).
+Its `cam0_capture.mp4` (154,337 bytes) plays cleanly and hashes to the flag.
