@@ -1,0 +1,19 @@
+##theapproach
+We're given 120 records evaluated at different points x, each being one of three types:
+* Pair: {f(x), g(x)} (unordered)
+* Sum: f(x) + g(x)
+* Product: f(x) * g(x)
+Some records are corrupted. Our goal is to recover the original polynomials f and g, then SHA-256 their coefficients for the flag.
+1. Combine into S and P:
+Since addition and multiplication don't care about order, every unordered pair gives us both a sum point and a product point. 
+Adding those to the dedicated records gives plenty of points for two polynomials: S = f + g and P = f * g.
+2. Fix corrupted points with Berlekamp-Welch:
+Both S and P have known max degrees and extra (noisy) point. Running the Berlekamp-Welch algorithm recovers 
+the exact S and P while ignoring the bad points.
+3. Separate f and g with basic algebra:
+* Find the difference D = f - g by taking the polynomial square root of S^2 - 4P.
+* Reocver the polynomials: f = (S + D) / 2 and g = (S - D) / 2.
+4. Verify and hash:
+Checking f and g against the transcript showed they disagreed with exactly 6 sum, 6 product, and 6 pair records,
+confirming the corruption count.
+joinging both polynomials' coefficients into bytes and taking the SHA-256 gives the flag.
