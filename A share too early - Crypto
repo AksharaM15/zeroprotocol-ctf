@@ -4,7 +4,7 @@ category : Crypto
 
 ## Challenge description
 
-To recover the secret belonging to the rotation active during the incident time and then verify it usng the sgh256 commitment
+To recover the secret belonging to the rotation active during the incident time and then verify it usng the sha256 commitment.
 
 ## What can we get from the challenge file 
 
