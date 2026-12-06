@@ -1,0 +1,10 @@
+We are given a toy edge cache log (cache.txt) and asked to find which response body was served for request R4, then decode its hexadecimal audit token to get the flag.
+Rules:
+Cache Key: path only (ignores user identity / headers).
+TTL: 20 seconds.
+Eviction Policy: FIFO, capacity = 2.
+Source of Truth: Edge receipts (not origin logs)
+so we started to check T0 to T4 
+except T3 cache was under key or not expired so it serves ALFA
+Also The origin log mentions BETA for R2/R4, which is a false lead. The edge receipt confirms R4 was a HIT serving ALFA
+so we used ALFA hex value and changed into  ASCII and got the flag
