@@ -1,0 +1,13 @@
+##theapproach
+A 20×20 grid has 2 erased cells (`-1`) and 3 corrupted cells. 
+We also get the parity (XOR) of every row, column and diagonal. Repair the grid to get the flag.
+## Steps
+1.Compute syndromes.
+Set the erased cells to 0. For every row, column and diagonal,
+XOR the stored parity with the XOR of the current cells. A nonzero result means a bad cell is on that line.
+2. **Match rows to columns.** A bad cell sits where a bad row and a bad column cross, and both show the same value by checking that  
+3. **Check with diagonals.** These five cells lie on exactly the five diagonals with nonzero syndromes 
+(19, 11, 17, 31, 20), which confirms the match.
+4. Verify. After the fixes, all row, column and diagonal parities match. 
+I hashed the repaired grid with SHA-256 and kept the first 32 hex characters.
+
