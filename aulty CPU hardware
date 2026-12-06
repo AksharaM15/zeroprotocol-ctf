@@ -1,0 +1,8 @@
+##theapproach
+- Each slot's contribution is `delayed − baseline + correction`. This is a subset-sum problem over 44 values of about 10^34 with a 
+target of 68099572014039738061969458479082837.
+- I solved it exactly with meet-in-the-middle, enumerating all 2^22 subset sums for each half of the slots and matching them.
+- Exactly one selection hits the target...
+- 16 of the 44 slots are delayed, so we get the number....of 44 bytees
+(hex, one byte per slot, with the first byte for slot 0). 
+- The flag is the SHA-256 of those 44 bytes ...so after sha we got the flag
