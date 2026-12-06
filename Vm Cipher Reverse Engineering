@@ -1,0 +1,20 @@
+##theapproach
+We get a small virtual machine program program.bin. 
+It checks a 24-character input and says OK or not. The input that passes is the flag.
+## Step 1: Read the bytecode
+Each instruction is 3 bytes: an opcode, a register and a value. I wrote a small 
+disassembler and saw the program is 24 repeated blocks, one per input character with help of ai
+Each block does:
+1. Load `input[i]` into register `r1`.
+2. Change `r1` with a few steps: XOR, rotate left, add.
+3. Compare `r1` with a constant. If it differs, fail.
+The program ends with `0x60`, which means success.
+## Step 2: Ignore the noise
+Many instructions touch other registers and do nothing useful. One write to `r1` (`10 01 ec`) 
+is overwritten by the next load, so it has no effect. Only the steps on `r1` between the load and the compare matter.
+## Step 3: Work backwards
+Since every step is reversible, I started from the target constant and undid them backward:
+* XOR `a`: XOR `a` again to cancel it out.
+* Add `a`: Subtract `a` (mod 256).
+* Rotate left `n`: Rotate right `n` (same as rotating left `8 - n`).
+Doing this for all 24 blocks gives the 24 input characters.
