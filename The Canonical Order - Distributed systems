@@ -1,0 +1,31 @@
+# The Canonical Order - Distributed Systems
+
+## Challenge Description
+
+To determine the canonical merge order using event fiields.
+
+## What we got from the challenge file?
+
+The ZIP file contains these four files:
+
+1. README.md – Challenge description and rules for the canonical merge and checkpoint verification.
+2. logs.json – Contains partial event logs from four replicas, with overlapping event IDs.
+3. events.json – Contains event metadata, including timestamp (ts) and origin replica (origin).
+4. committed.json – Contains the committed checkpoint SHA-256 hash and prefix length.
+
+## Approach
+
+1. I examined all four replica logs and the event metadata.
+2. Then, I combined the logs and removed duplicate event IDs to obtain 120 unique events.
+3. Then, I tested candidate ordering rules using ts, origin, and id.
+4. I verified the correct ordering by matching the SHA-256 hash of the first 30 events with the committed checkpoint.
+5. The matching rule was ascending order by ts, then origin, and finally id.
+6. Then, I applied the same ordering to all 120 events and serialized them as id|ts|origin, separated by newlines.
+7. Finally, I calculated the SHA-256 hash and took its first 32 hexadecimal characters.
+
+## What I learnt
+
+1. Deterministic ordering of distributed event logs.
+2. Handling duplicate events across multiple replicas.
+3. Using SHA-256 checkpoints to validate candidate ordering rules.
+4. How timestamps, origins, and event IDs can establish a canonical total order.
