@@ -1,0 +1,13 @@
+##theapproach
+We're given logs from 10 stations, each with its own clock running at a different speed and offset. They record two things:
+* Calibration markers: shared moments logged by multiple stations (some timestamps are intentionally corrupted).
+* Broadcast events: unique events logged locally.
+Our goal is to sync all 10 clocks to a single timeline, sort the broadcast events in true time order, 
+and SHA-256 their combined bytes for the flag.
+1. Find pairwise clock conversions:
+For every pair of stations sharing 7 calibration markers, I looked for a straight-line relationship (scale + offset).
+2. Sync all stations to Station 0:
+Start from Station 0 as the reference clock
+3. Convert, sort, and hash:
+Converting every broadcast event into Station 0 time produced 48 events with distinct whole-number timestamps.
+Sorting those 48 events in chronological order, joining their bytes, and taking the SHA-256 hash gave the flag.
