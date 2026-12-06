@@ -1,0 +1,16 @@
+## The Problem
+We're given an encrypted file (`target.enc`, 25 bytes) and `known.txt` 
+(a 200-byte message with both plaintext and ciphertext). It uses a **Geffe generator** stream cipher, 
+which mixes 3 LFSRs to make a keystream and XORs it with the message.
+## How I Solved It
+1. Recover the known keystream:
+XOR the known plaintext and ciphertext 
+2. Exploit low linear complexity:
+Even though a Geffe generator looks nonlinear, its output still follows a short linear pattern. 
+I skipped the correlation attack completely and just fed the 1,600 bits into the Berlekamp–Massey algorithm
+3. **Find the pattern:**
+Berlekamp–Massey found a linear recurrence of length **276**. Since you only need ~552 bits to
+lock in a length-276 pattern—and we have 1,600—it's an exact match.
+4. **Extend & decrypt:**
+Use that recurrence to predict the next **200 bits** (25 bytes) of the keystream using python
+XOR those 200 predicted bits with `target.enc` to get the flag
