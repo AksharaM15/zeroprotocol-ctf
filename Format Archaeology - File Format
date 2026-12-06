@@ -1,0 +1,20 @@
+# Format Archaeology - File Formats
+
+## What we got from the challenge file?
+
+The challenge file contains an archive.nbx, which is an NBX2 archive with a corrupted index_offset, making the index unusable.
+
+## Approach
+
+1. I parsed the archive sequentially, starting after the 12-byte header, instead of relying on the corrupted index.
+2. I identified the mixed version 1 and version 2 records using their ver fields.
+3. I checked the CRC-32 checksums of all records and reconstructed the integrity root using SHA-256.
+4. I found the keyring record and recovered the XOR key pointed towards by the payload record.
+5. I decrypted the payload using repeating-key XOR and decompressed the resulting data using zlib.
+6. The decompressed output contains the flag.
+
+## What I learnt?
+
+- Parsing binary file formats without relying on indexes.
+- CRC-32 and SHA-256 integrity verification.
+- Recovering compressed data using zlib.
