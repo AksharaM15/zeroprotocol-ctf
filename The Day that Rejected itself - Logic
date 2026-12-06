@@ -1,1 +1,35 @@
+# The Day That Rejected Itself
 
+**Category:** Logic (State Transition / Consistency Verification)
+
+## Challenge Description
+
+To reconstruct the instruction that survives the self-consistent history by checking state transitions against the signed receipt table and rejecting invalid histories.
+
+## What can we get from the challenge file
+
+- `README.md` – Contains the challenge description and explains how to verify the histories.
+- `histories.json` – Contains different possible histories, their instructions, states, and receipt IDs.
+- `rules.json` – Contains the transition rules for each instruction and the signed receipt table.
+
+## Approach
+
+1. First, I read `README.md` to understand the challenge. It explained that every history must be checked using the state transition rules and signed receipts.
+2. Then, I opened `rules.json` and understood how each instruction changes the state.
+3. I checked `histories.json` and compared the state transitions of every history with the corresponding receipt pairs.
+4. I found that H-A was valid because HOLD-7 follows the transitions `S0 → S1 → S1`, matching receipts R2 and R4.
+5. H-B was invalid because it used `S0 → S2 → S2`, which does not follow the expected transition for HOLD-7. Receipt R1 helped identify the incorrect transition.
+6. I also checked the other instructions against their transition rules and the sealed instruction list.
+7. The intended answer was **HOLD-7**.
+
+## Flag
+
+`flag{HOLD_7}`
+
+## Learnings
+
+- Understanding deterministic state transitions.
+- Importance of verifying evidence instead of trusting timestamps.
+- How signed receipts can be used to verify state changes.
+- Difference between a valid history and an invalid history.
+- Importance of causal ordering in audit records.
