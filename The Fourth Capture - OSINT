@@ -1,0 +1,25 @@
+## The Fourth Caption
+
+Category: OSINT
+
+Identify which picture corresponds to the seed. Locate the 9 ‘compositor intake cards’, arrange them in a 3x3 grid and apply the compositor calculation to the cards’ strips to determine the flag.
+
+## Information available from the challenge
+
+START_HERE.txt – Complete investigation file, 9 intake cards (with their A/B values to be identified), information regarding how to grid cards, 3 challenged notes and the compositor calculation.
+fourth-caption-seed.jpg – The unidentified seed image.
+
+## Investigation
+
+I compared the seed image to a panoramic view of San Francisco entitled ‘600 feet above Folsom’ by George R. Lawrence. This was verified by an LOC ‘ghost’ tag in the JPEG image data.
+Next I investigated each of the 9 intake cards (Crown, Lantern, Chalk, Tide, Dawn, Ink, Die, Echo, Boom) using LOC, David Rumsey, Calisphere, SFGATE and USGS to establish their respective A and B numeric values.
+I then analysed the 3 challenged notes and found them all to be either inappropriate or indeterminable in relation to the cards.
+I organised the 9 cards in to a 3x3 grid according to the grid guidance within the challenge summary.
+Finally I applied the compositor calculation (with a cumulative carry function) to each grid cell (applying P, Q, R and D weighting factors) and extracted 4 characters from each card’s strip. I combined these 9 sections together and provided the flag in the form flag{<36 chars>}.
+
+## Key points
+
+Benefits and constraints of employing archive data (for instance, LOC and newspaper supplement archives).
+Potential inaccuracy of secondary sources (such as reviews) in describing visual content.
+The necessity to test a calculation against an exemplar to ensure it is functioning correctly.
+Weighted position totalisation as a means of amalgamating investigatory data.
