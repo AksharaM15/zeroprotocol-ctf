@@ -1,0 +1,33 @@
+## The Bank That Never Signed
+
+Category : Cryptography
+
+## Overview
+
+There were ten signed coins, one unsigned high value coin, old data and partial signature. It was required to generate a signature and get this recognised as genuine by the banks verification process.
+
+## Files
+
+README.md – Contains problem description and submission details.
+bank.py – Used to verify a coins signature.
+Data – Data on verified coins.
+Old data – Historic data on the banks signature.
+Partial signature – Supplementary data to help generate a signature.
+
+## Process
+
+I examined how the bank’s verification process worked (as detailed in bank.py).
+I also analysed the signatures of the verified coins.
+I identified that there was a multiplicative relationship between the verification value of the high value coin and that of the verified coins.
+I was therefore able to generate a signature by applying appropriate multipliers. For negative multipliers I found the modular inverse.
+I then changed my generated signature into 256 bytes in big-endian format.
+I produced a file called submission.sig and ran:
+                             "python bank.py verify submission.sig"
+My signature was recognised and the flag was displayed.
+
+## Summary
+
+Mathematical alteration of RSA signatures is possible if they are not sufficiently protected.
+Modular inverses are used to handle negative numbers in a modular environment.
+Attention must be paid to the number of bytes produced when changing data into big-endian byte format.
+The provided verification process can be used to confirm a generated signature.
