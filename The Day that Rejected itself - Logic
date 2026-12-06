@@ -8,19 +8,18 @@ To reconstruct the instruction that survives the self-consistent history by chec
 
 ## What can we get from the challenge file
 
-- `README.md` – Contains the challenge description and explains how to verify the histories.
-- `histories.json` – Contains different possible histories, their instructions, states, and receipt IDs.
-- `rules.json` – Contains the transition rules for each instruction and the signed receipt table.
+- README.md – challenge description
+- histories.json – Contains different possible histories, instructions, states, and receipt IDs.
+- rules.json – Contains the transition rules for each instruction and the signed receipt table.
 
 ## Approach
 
-1. First, I read `README.md` to understand the challenge. It explained that every history must be checked using the state transition rules and signed receipts.
-2. Then, I opened `rules.json` and understood how each instruction changes the state.
-3. I checked `histories.json` and compared the state transitions of every history with the corresponding receipt pairs.
-4. I found that H-A was valid because HOLD-7 follows the transitions `S0 → S1 → S1`, matching receipts R2 and R4.
-5. H-B was invalid because it used `S0 → S2 → S2`, which does not follow the expected transition for HOLD-7. Receipt R1 helped identify the incorrect transition.
-6. I also checked the other instructions against their transition rules and the sealed instruction list.
-7. The intended answer was **HOLD-7**.
+1. In this challange, I must check every history using the state transition rules and signed receipts.
+2. Then, I opened rules.json and understood how each instruction changes the state.
+3. Then, I checked histories.json and compared the state transitions of every history with the corresponding receipt pairs.
+4. I found that H-A was valid because HOLD-7 follows the transitions S0 -> S1 -> S1, matching receipts R2 and R4.
+5. H-B was invalid because it used S0 -> S2 -> S2, which does not follow the expected transition for HOLD-7. Receipt R1 helped identify the incorrect transition.
+6. I also checked the other instructions against their transition rules and the sealed instruction list, and then concluded that HOLD-7 is the only incorrect
 
 ## Learnings
 
