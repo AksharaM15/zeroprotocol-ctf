@@ -1,0 +1,16 @@
+##theapproach
+
+We get three JSON files Joining them on `reference` gives **168 clean offers**, each with a debit, credit, channel (all `0–12`),
+and a total fee (sum of the 3 fee parts).
+rule:pick 13 offers so every debit, credit, and channel is used **once**, with the **lowest total fee**.
+If there's a tie, pick the lexicographically smallest `(credit, channel)` sequence in debit order `0..12`. Pack those 26 numbers into 26 bytes
+STEPS to Solve
+Brute-forcing ~13¹³ combos is way too slow, so I used a **bitmask DP** going debit by debit (`0` to `12`):
+* DP state: `(credit_mask, channel_mask)` — two 13-bit masks tracking which credits and channels are already taken.
+* Transition: For each debit, try every offer whose credit and channel aren't used yet, update the masks, 
+add the fee, and append `(credit, channel)` to the path.
+* Tie-breaking: If two paths hit the same state, just keep the smaller `(cost, sequence)` tuple in Python.
+Since both paths have the exact same remaining options and prefix length, keeping the best one at every step is guaranteed to give the optimal final answer.
+* After debit `12`, the full mask `(8191, 8191)` gives the answer 
+(coding with help from AI)
+Running SHA-256 on those 26 bytes to get the final flag.
