@@ -1,0 +1,30 @@
+## The Impossible Trial
+
+Category : Cryptography
+
+A 3-round sum-check proof verification scheme was used. An incorrect mathematical statement was presented to the court. It was required to develop a proof which would be verified by the original verifier, without altering the statement, verifier or secret key.
+
+## Information learnt
+
+README.md – Information regarding the challenge.
+judge.py – Code for the original proof verification scheme.
+Submission.json – Format for the proof.
+Statement and verifier inputs – Specify the proof to be verified.
+
+## Method
+
+By analysing the code I learnt how the 3-round sum-check scheme worked and under what circumstances the verifier would validate a proof.
+I recognised that in round 1 the verifier produced a challenge prior to being supplied with a polynomial.
+I developed a round 1 polynomial which maintained the correct function value at the challenge point but altered the final summation so that it was consistent with the incorrect statement.
+I then developed the other polynomials using the authentic multilinear extension.
+I recreated the transcript hashes using the appropriate 16-byte big-endian byte encoding.
+Finally, I stored my proof in submission.json and executed:
+                                    `python judge.py verify submission.json`
+The initial verifier validated my proof and output the flag.
+
+## Key points
+
+In sum-check schemes it is crucial that challenges and prover responses are ordered correctly.
+It is highly problematic for a scheme if challenges are produced prior to polynomials.
+Both transcript hashing and byte encoding must be carried out precisely.
+Even with a well specified mathematical statement, an incorrectly implemented scheme may result in a verifier validating an incorrect statement.
