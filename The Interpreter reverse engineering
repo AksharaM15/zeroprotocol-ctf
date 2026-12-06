@@ -1,0 +1,15 @@
+##theapproach
+The Problem
+We're given a mystery CPU interpreter with 8 unknown operations (opcodes 0 to 7), 
+14 partial observations (an opcode, two inputs, and a few output bits), and a
+150-step program running on 32 registers. Our target is to figure out what each opcode does,
+run the program, and SHA-256 the final register values for the flag.
+1. Fingerprint the 8 opcodes:
+I listed 8 common toy-CPU operations (add, subtract, XOR, AND, OR, multiply, bit-rotate, and byte-concatenate)
+and tested them against the 14 observations. Each opcode uniquely matched one operation on the given output bits, 
+giving a complete opcode-to-operation map.
+2. Run the program:
+With the full mapping confirmed, I wrote a quick script (help of ai chatbot) to emulate the 150 instructions in order,
+starting from the 32 initial register values.
+3. Hash the result:
+After all 150 steps finished, I converted the 32 final register values into bytes and took the SHA-256 hash to get the flag.
