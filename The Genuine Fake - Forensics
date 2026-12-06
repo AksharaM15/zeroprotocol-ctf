@@ -1,0 +1,20 @@
+# The Genuine Fake - Forensics
+
+## what we from the challenge file?
+
+The zip file only contained README.md which containsthe bundle info with the challenge description
+
+## Approach
+
+1. I examined both bundles and their signatures.
+2. Then, I compared their provenance records to distinguish original capture from recreated media.
+3. Then, I used the independent scene ledger to map yard-7 to checkpoint 12.
+4. Then I correlated the ledger with the evidence cards. Bundle A's frame marker matched checkpoint 12.
+5. Then, I ignored the recreated edit masks as they can't establish the actual capture location.
+
+## What I learnt
+
+1. Integrity signatures do not verify media authenticity.
+2. Provenance is important in digital forensics.
+3. Independent evidence helps establish location.
+4. Recreated media should not be treated as original capture evidence.
