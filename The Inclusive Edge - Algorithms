@@ -1,0 +1,31 @@
+## The Inclusive Edge
+
+Category : Algorithms
+
+## Overview
+
+The task was to determine the effective expiry of records. This was based on a combination of TTLs, corrections and parent/child links. This value was then hashed using SHA-256 and the first 32 hex digits taken.
+
+## Files
+
+records.csv – Lists records including identifiers, creation day, TTL and parents.
+corrections.csv – Details corrected TTLs and their effective day.
+
+## Method
+
+I imported both records and corrections.
+For all records I identified the relevant correction (the one with the largest ‘effective_day’ value). Where there were no corrections I used the original TTL.
+Each record’s expiry could then be determined via:
+                                                     "created_day + TTL - 1"
+The expiry was then passed down through parents, taking the later of a record’s expiry and that of its parent to identify the effective expiry.
+Using record identifiers as my guide, I constructed a vector of all effective expiries.
+I concatenated these values using commas and omitted a new line.
+Finally, I hashed this information using SHA-256 and took the first 32 hex digits.
+
+## Key points
+
+The date on which a record is created is also the first day in its TTL.
+Whilst effective days and ingestion days have distinct roles, both are important.
+Records can have their effective expiry prolonged due to parent/child links.
+Both the sequence and format of data influences the resulting hash.
+
