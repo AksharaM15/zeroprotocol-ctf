@@ -1,0 +1,28 @@
+## Correction window
+
+Category : Systems
+
+## Overview
+
+This challenge was about analysing an event log to understand how a watermark can influence late events and to then ascertain the final audit token.
+
+## Information available
+
+Event log - Lists events along with their sequence number and time stamp.
+Watermark - Indicates where the cut off for allowing events is.
+Audit tokens - Used to help to ascertain the final audit token.
+
+## Analysis
+
+Using the event log I sorted the events by both time and sequence number.
+Having analysed the data, I ascertained which events were able to influence the report due to the watermark.
+I discovered that the OR-72 sequence 2 event occurred after the watermark had already reached 10:10 in row 3. Even though this event had a later sequence number than some of those before it, it was too late and so could not be used to amend the report.
+As a result, the report stayed at version B and did not become version E.
+Hexadecimal code within the audit token was then converted to reveal that the audit token was watermark_closed_the_window.
+
+## Key points
+
+Understanding of how a watermark is used within systems.
+Recognising that an event's time and sequence number are separate attributes.
+Following a watermark, late events may be disregarded.
+Higher sequence numbers for events do not always guarantee that they can be used.
