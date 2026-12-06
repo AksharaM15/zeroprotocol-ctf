@@ -1,0 +1,30 @@
+## Quorum of One
+
+Category : Systems
+
+## Overview
+
+The problem was to assess a new group of voters and establish if an entry had met the quorum criteria. The solution needed to find which entry had met the quorum for both the original and new groups of voters.
+
+## Information within challenge files
+
+Voter configuration records – Define the old and new voter sets.
+Entry records – Contain entries and their associated votes.
+Quorum information – Describes the voting requirements for each configuration.
+
+## Method
+
+I assessed the new and original groups of voters.
+I recognised that the original group consisted of voters A, B and C and that the new group comprised of voters B, C and D.
+I then analysed how many votes each entry had.
+Entry 43 was voted for by voters A, B and D.
+It met the quorum criteria for the original group using voters A and B and also met the new groups quorum criteria using voters B and D.
+I applied the quorum decoy criteria from the challenge to ascertain which entry was approved.
+
+## Key points
+
+Knowledge of quorum criteria within a system.
+Insight into how consensus is reached when a group of voters is altered.
+The necessity to consider both the original and new groups of voters.
+One entry can meet differing quorum criteria by using different groups of voters.
+
