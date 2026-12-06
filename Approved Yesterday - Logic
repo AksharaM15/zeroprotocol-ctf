@@ -1,1 +1,30 @@
+# Approved Yesterday
 
+category : Logic (Access Control/Security Audit)
+
+## Challenge Description
+
+To identify the 1st approval made without valid authority under the policy snapshot.
+
+## What can we get from the challenge file
+
+- brief.md – challenge description
+- policy.md – Explains the delegation rules, policy snapshots, and effective time-stamp conditions.
+- decoy.md – Provides a hint to avoid incorrectly identifying A-100 as invalid.
+- requests.csv – Contains the approval records, timestamps, policy snapshots, and approvers.
+
+## Approach
+
+1. I read policy.md to understand the rules : "An approval is valid only if the approver is a reviewer and has valid, unrevoked delegated authority" .
+2. Then I checked requests.csv and then compared the approval timestamps with the delegation changes.
+3. I found that Alice's delegation to Bob was revoked effective at 10:00, but the system recorded this change at 10:20.
+4. As, A-100 was approved at 09:30, so Bob still had valid authority at that time.
+5. Also, A-101 was approved at 10:10, but the revocation was effective since 10:00. But, Bob didn't had the authority at that time.
+6. Therefore, A-101 was the first approval that lacked valid authority.
+
+## Learnings
+
+- Importance of delegation.
+- Difference between effective time and ingestion time.
+- Work of policy snapshots in authorization systems.
+- Importance of timestams in audit logs.
