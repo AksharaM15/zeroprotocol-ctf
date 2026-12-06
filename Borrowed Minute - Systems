@@ -1,0 +1,32 @@
+## Borrowed Minute
+
+Category: Systems
+
+## Challenge description
+
+The challenge was to work through the lease renewals, the journal events and the witness records to identify the first operation that took place without valid protection. The aim was to work out what the correct event was and to recover the token associated with it.
+
+## What can we get from the challenge files
+
+calibration.csv – provides clock calibration info to normalise the timestamps.
+Journal records – contain the events and their timestamps.
+Lease records – lease validity and renewal info.
+Witness records – contain evidence associated with individual operations.
+
+## Approach
+
+I used calibration.csv to normalise the timestamps into reference time.
+I checked the witness records and R2 was invalid as it was referencing z3 when the journal events were using a1.
+I looked at the lease renewals and R8 was genuine for job A.
+The E10 receive event did happen precisely at the lease expiry time of 118. As the expiry boundary is exclusive, it didn't extend the lease.
+I worked out that Job A was only protected until time 118, Job B's renewals taking it all the way to time 137.
+The first unprotected event was E19 at time 120. The associated charge key was c7 which gave the token UMBER.
+
+##Learnings
+
+Importance of timestamp normalisation in a distributed system.
+How lease expiry and renewal work.
+Why boundary conditions are important when checking validity.
+The importance of checking witness records against journal evidence.
+
+Flag: flag{E19-E10-UMBER}
