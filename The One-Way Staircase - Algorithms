@@ -1,0 +1,25 @@
+## The One-way staircase
+
+Category : Algorithms
+
+A directed graph was given. Each edge had attributes of capacity, time and fuel cost. It was required to ascertain which was the highest index node that could be reached from N0000 complying with the constraints.
+
+## Data files available:
+
+graph.csv – lists directed edges along with their capacity, time and fuel cost. Opening and closing times are also detailed.
+constraints.md – provides information on the constraints of both the route and fuel.
+
+## Method
+
+I assumed that N0000 was my origin.
+I analysed only edges that were directed to a node with a greater index.
+For each edge I assessed whether it fell within the time window and if it had sufficient capacity.
+I calculated the total fuel cost and did not allow routes that exceeded the permitted fuel cost.
+Finally I analysed which nodes could be reached and so ascertained the highest index destination.
+
+## Key points
+
+Flow in a directed graph is unidirectional.
+Even if nodes are connected, extra constraints may affect whether they can be reached from one another.
+An edge’s capacity may be affected by where it lies in the route.
+As a route is analysed, both fuel and time constraints need to be evaluated.
