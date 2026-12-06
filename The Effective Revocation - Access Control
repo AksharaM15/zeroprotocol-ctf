@@ -1,0 +1,28 @@
+## The Effective Revocation
+
+Category: Access Control
+
+## Overview
+
+You were given a dynamic delegation graph. You had to determine which was the first request for which the approver did not have permission at the time of the request.
+
+## Information in files
+
+delegations.csv - Details of delegation links, together with their grant and revocation times.
+requests.csv - Details of requests for approval, along with the time of the request and the approver.
+
+## Analysis
+
+I took ‘root’ to be the entry point in the delegation graph.
+An edge was deemed to be current if `grant_effective <= time < revoke_effective`. If there was no revocation time the delegation never expired.
+For each request, I assessed if the approver could be reached from ‘root’, via current edges.
+As mentioned could ignore the ‘ingested’ information as it was the effective time that determined someone’s permissions.
+Requests were ordered first by time and then by audit ID.
+Request A-0027 was therefore the first incorrect request. At the time of the request P182 could not be reached from ‘root’.
+
+## Analysis
+
+Permissions can be subject to change.
+Permissions should not be applied after they have been revoked.
+All current routes, which may contain loops, need to be analysed when assessing reachability.
+Effective times are more significant than ingested times.
