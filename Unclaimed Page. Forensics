@@ -1,0 +1,14 @@
+##theapproach
+We're given a memory log and need to find the two leftover data fields (`alpha` and `beta`) that belong to request **`N7`**.
+1. Trace `N7` in `heap.txt`:
+`N7` points to acknowledgement **`K48`** and capture ticket `T91`. 
+`K48` gives us the exact 4-part memory ID we need: `pool A`, `page 20`, `boot 17`, `generation 3`.
+2. Find the field locations in `bank-seals.csv`:
+Ticket `T91` shows where the two fields were captured:
+* `alpha`: `bank N`, `frame 27`
+* `beta`: `bank S`, `frame 54`
+3. **Filter out decoys in the memory dump:
+Keep only entries that match all four ID values and the exact bank/frame. 
+Every decoy fails at least one check (wrong boot `16` or `18`, wrong `pool B`, or wrong bank/frame
+Note: A `FREE` record just marks the memory as no longer live—it doesn't wipe the leftover bytes.
+4. Decode the two survivors and join them with underscore gets you the flag
