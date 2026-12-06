@@ -1,0 +1,24 @@
+# The Witness That Never Came - Distributed Systems
+
+## What we got from the challenge file?
+
+The ZIP file contains these three files:
+
+1. README.md – Challenge description and rules for acknowledgement, signature, quorum, and required messages.
+2. messages.csv – Contains message ID and their parent relationships.
+3. acks.csv – Contains acknowledgement records, including voter, version, kind, and signature.
+
+## Approach
+
+1. I examined the message and acknowledgement CSV files.
+2. Then, I verified the signatures using SHA-256.
+3. Then, I kept only the highest-version record for each (msg, voter) pair.
+4. Then, I counted the valid A acknowledgements to determine which messages were quorate.
+5. At the end, I checked parent dependencies and found the lowest-ID required message that was not quorate.
+
+## What I learnt
+
+1. Version-based acknowledgements.
+2. How retractions effect quorum.
+3. How SHA-256 signatures are used to verify records.
+4. Parent dependencies determining message requirements.
