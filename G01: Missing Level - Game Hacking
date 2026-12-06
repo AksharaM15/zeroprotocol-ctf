@@ -1,0 +1,31 @@
+## G01: Missing Level
+
+Category : Game hacking
+
+Although a game only visibly contains 3 dungeon levels, there is a further, hidden level within the game binary. You must reverse-engineer the binary, gain entry to this hidden level, gather all the items and escape. Provide evidence of your successful escape as instructed by the game.
+
+## Information available from the challenge
+
+missing-level/CONTROLS.md – Details of controls for navigating the game and for inputting level codes.
+missing-level/README.md – Information about the 3 visible levels and details of how to provide evidence of a successful escape.
+missing-level/SUBMISSION_TEMPLATE.md – Instructions for providing information about the entered level code, number of items and flag.
+missing-level/missing_level – The stripped x86-64 ELF binary which is to be analysed.
+
+## Analysis
+
+Using `readelf` and/or `capstone` I decompiled the binary. Scanning `.rodata` for instances of `[LEVEL]` (which the level parser splits on) showed that, although only 3 levels are ever displayed by the game, there are in fact 4 such entries. The 4th comprises 367 bytes of high entropy data – in other words, it is ciphertext representing the hidden level.
+I identified the code validation function. Codes are first upper-cased and then matched against SEC-01, SEC-02 and SEC-03. Any other codes are routed to a generic code validation function at memory address 0x4e930, which validates codes of the form XXXX-XXXX.
+This function analyses the code sequentially. For each character it performs the transformation t = (rol(c,3) + state) ^ K (although here +0x80 is used in place of the XOR operation). It then compares t with a fixed value and sets state = rol(t + state, 1). As only one character may be validated at a time, I was able to directly analyse and solve this sequential validation process (rather than using brute-force). This led me to discover the single correct code: K7M2-Q9X4.
+By analysing links from the hidden [LEVEL] data I identified the decryption function. The 8-byte code is both used as an XOR key and is hashed (via multiplication by 0x85ebca6b and left rotation by 5, in a similar fashion to Murmur) to produce a 32-bit Linear Congruential Generator (LCG) seed. Each byte of ciphertext is then decrypted using both the XOR key and a keystream byte produced by the LCG.
+I recreated both the key and keystream generation functions in Python. Decryption of the [LEVEL] data yielded both the level name (Abyssal Core) and a 25x13 ASCII map. This showed the players starting point, 6 items (`*`), walls (#) and an exit (E).
+Having analysed the map I conducted a BFS to calculate the minimum distance (171 steps) for a path that visited all items and then escaped. All permutations of item visitation sequence were analysed.
+Next, I initiated the game in a pseudo-terminal (pty.fork). I entered the code K7M2-Q9X4 as the initial command line argument and supplied the generated sequence of `wasd`-style navigation commands. Upon escaping with all items in hand, the game output evidence of my successful escape.
+Finally, I provided this evidence as my flag.
+
+## Key takeaways
+
+Data can be concealed in a game despite its internal level listing not referencing it, by using the same syntax for designating sections as that which the game loader already understands.
+Simple stream ciphers (XOR key and LCG keystream) are frequently used within 'code entry’ style challenges. Usually these can be tackled by identifying the decryption function and accurately re-creating it, rather than by trial and error.
+Where validation is conducted sequentially (validate and then progress character-by-character), deterministic analysis may be performed without resorting to brute-force. Typically, there will either be a limited number or just one correct character value for each position.
+Whilst a puzzle is being solved, it is frequently simpler and more robust to control a terminal-based game (for example by using pty) than to modify the binary or re-develop its functionality.
+For small state spaces (for instance, where the grid and number of items are limited in size), minimum distance and item gathering puzzles may effectively be addressed by performing a BFS and analysing permutations of visitation sequence.
