@@ -28,5 +28,3 @@ Importance of timestamp normalisation in a distributed system.
 How lease expiry and renewal work.
 Why boundary conditions are important when checking validity.
 The importance of checking witness records against journal evidence.
-
-Flag: flag{E19-E10-UMBER}
