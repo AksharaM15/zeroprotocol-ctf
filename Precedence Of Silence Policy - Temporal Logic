@@ -1,0 +1,16 @@
+##theapproach
+We need to find the first denied decision—its ID is the flag.
+rule given silence means allow. If no rule applies to a group (or the winning rule is `revoke`), the decision is allow.
+## How I Solved It
+1. **Filter out invalid revisions:**
+Drop any revision if:
+* Another revision `withdraws` it or requires a revision that was already dropped
+2. Evaluate each decision (t, g):
+* Find all valid revisions with a rule for group `g` and an `effective` time at or before `t`.
+* If none match → allow (silence).
+* Otherwise, pick the one with the highest (effective, id)—latest time wins, and higher ID breaks ties.
+3. Find the first deny:
+Running through decisions.csv in order, the first deny is D0024 (`t = 18`, group `g5`):
+* `R21` and `R24` are both valid and set `g5` to deny at `effective = 13` 
+(other `g5` rules like `R04` and `R29` start after time 18, so they don't count yet).
+* `R24` wins the tie-breaker on ID and denies access.
