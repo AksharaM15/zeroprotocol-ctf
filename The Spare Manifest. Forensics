@@ -1,0 +1,12 @@
+##theapproach
+A package was supposed to follow this 4-stage route: `A0 → B2 → C4 → D6 → Z9`.
+In reality, it went off-plan. We have a bunch of stage receipts (some fake, some dead ends) and
+need to reconstruct the real path, find the **first** stage that went off-plan, and grab its token from the exception log.
+ 1. Drop Fake Receipts Using Scanner Logs
+The transit logs will tell us this..
+ 2. Chain the Remaining Receipts
+Each receipt must connect to the next by matching both the package state and the ticket number..
+ 3. Find the First Deviation
+Compare the real path against the planned route (`A0 → B2 → C4 → D6 → Z9`)
+ 4. Look Up the Token
+Match **every** field in the exception table (`Stage 2`, `Receipt C2`, `Expected C4`, `Observed X3`)..
