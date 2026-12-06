@@ -1,0 +1,31 @@
+## Reproducible Lie
+
+Category : Forensics & Software Supply Chain
+
+## Overview
+
+Determine the source, dependency and build configuration of a given artefact. Successfully re-build the artefact and confirm that is has the same SHA-256 hash as the original.
+
+## Information available
+
+Release data (Version and tag)
+Build attestation (Build related information)
+Dependency data (Information about dependencies)
+Resource configuration (Details of how to build something)
+Artefact (Binary which needs to be confirmed to have the same hash)
+
+## Approach
+
+I discovered that the artefact did not share the same tag as the public release.
+By analysing the build attestations I was able to locate one that corresponded to the artefact’s SHA-256.
+This showed that the source code was at commit ‘beef002’, and that the dependency snapshot was ‘dep-101’.
+I also recognised that the release was labelled ‘v5.1’, had a ‘compat’ compatibility feature and used ‘amber’ resource configuration.
+Finally, I successfully re-built the artefact based on this information and confirmed that it shared the same hash as the original.
+
+## Key points
+
+Whilst public release tags can sometimes be used to determine what source was used to create an artefact, this is not always the case.
+Build attestations are a useful way of determining where an artefact comes from.
+Both dependency versions and the resource configuration can have an impact on an artefact’s reproducibility.
+Comparing SHA-256 hashes is a good method for confirming if two artefacts are the same.
+
