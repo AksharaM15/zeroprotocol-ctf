@@ -1,0 +1,15 @@
+# Phantom Frequency - Signal Analysis
+
+## Challenge
+
+Eight sources feed eight receivers through an unknown linear map. calibration.json has 40 pairs of (source vector & receiver readings), and capture.json has 64 frames of receiver readings. We had to recover each frame's source vector, convert it into bits, and SHA-256 hash the resulting 64 bytes.
+
+## Approach
+
+1. I studied the 40 calibration records and then fit the 8×8 mixing matrix exactly with the arithmetic. The source vectors had the full rank 8, and the fit produced every calibration reading with zero error.
+2. Then, I inverted the matrix and applied the inverse to each of the 64 capture frames. Every frame decoded to a vector of −1 and +1 values, with no multiple entries.
+3. Then, I mapped +1 to bit 1 and −1 to bit 0, with source index 0 as the least significant bit, to get 64 bytes. I hashed them in capture order with SHA-256 hash.
+
+## What I learnt
+
+Calibration data with full-rank sources are enough to identify any linear map directly.
