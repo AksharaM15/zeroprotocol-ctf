@@ -26,3 +26,4 @@ Aborted and deferred ones are ignored.
 6. Order them. I used the nodes' clock beacons to work out when each record was captured, and the causal 
 constraints settled the close calls. Each record holds 5 or 6 hex characters, and the 12 together make 64.
 7. Join the fragments in that order to get the flag above.
+After we weren't able to submit the pre-found flags in ans1 and ans2 we tried doing exiftool on the images and hence, recovered the flags in ans3 and ans4
