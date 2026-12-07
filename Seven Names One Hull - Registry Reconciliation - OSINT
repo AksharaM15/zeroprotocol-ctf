@@ -1,0 +1,17 @@
+##theapproach
+One ship appears under a different alias in 7 port registers (ports 0 to 6), 
+each listing 9 candidate aliases (6-byte hex strings). 
+We're also given crossings.json, which lists pairs of aliases across different ports that could be the same ship.
+we have to pick 1 alias per port so that every single pair of 
+chosen aliases is an allowed crossing (all 21 pairs must match).
+Then decode those 7 aliases in port order 0 to 6 (42 bytes total) and SHA-256 them for the flag.
+step 1. Model it as a graph:
+Treat every (port, alias) as a node and every allowed crossing as an undirected edge. 
+Finding 7 mutually connected aliases (one per port).
+2. Backtrack with early pruning:
+Loop through ports 0 to 6 in order, trying each of the 9 aliases. 
+Only keep an alias if it has an edge to every alias already picked for earlier ports.
+Most bad branches die immediately, so the search finishes almost instantly instead of checking all  combinations.
+3. Hash the unique result:
+The search found exactly 1 valid set of 7 aliases. Decoding each from hex to 6 bytes,
+joining them in port order 0 to 6 (42 bytes), and running SHA-256 gave the flag.
