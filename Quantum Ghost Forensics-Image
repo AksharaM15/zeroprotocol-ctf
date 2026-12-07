@@ -2,6 +2,7 @@
 we could not solve this question but we are tellling the approach and three flags we got as there were file changes 3 times.
 ans1-flag{048b96c039c48e283cd611ff2c08b53f0bad0b7367fd73bd1b6909fb4c7656b0}
 ans2-flag{98b9aa1cf5d561ccfad8e41d99dcb555cee7002cc94bdf6c7806c1ac987ab567}
+ans3-flag{df80b02f056a823d73ccb1997186d58a16e6452d0bf60c411e0bf2254a548b6c}
 ## The idea
 Twelve photos from four sensor nodes secretly carry data inside their JPEG compression numbers (the DCT coefficients). 
 The task is to find the genuine 256-bit value, which is split into small fragments across the photos, and ignore the decoys.
