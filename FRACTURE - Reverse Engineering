@@ -1,1 +1,13 @@
+# FRACTURE - Reverse Engineering
 
+## Challenge description
+
+To recover the call order, recover final lane values and use them to derive the AES-256-GCM key and decrypt sealed.json to get the flag.
+
+## Approach
+
+1. Unzipped the archive, verified SHA256SUMS, and read the records; the binary's legacy-vector output didn't match the historical acceptance vectors.
+2. Disassembled fracture with objdump and found ten tiny handlers, a function-pointer table, and a 10-byte call-order sequence.
+3. Re-implemented the handlers in Python, so only the call order was damaged.
+4. Brute-forced handles permutations against bench records 3 and 6 and both acceptance vectors; four orders survived, all with the same final state.
+5. Derived the AES-GCM key from the final lanes per update.txt and decrypted sealed.json to get the flag.
