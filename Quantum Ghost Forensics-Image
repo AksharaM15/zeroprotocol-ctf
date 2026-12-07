@@ -1,0 +1,26 @@
+##theapproach
+we could not solve this question but we are tellling the approach and three flags we got as there were file changes 3 times.
+ans1-flag{048b96c039c48e283cd611ff2c08b53f0bad0b7367fd73bd1b6909fb4c7656b0}
+ans2-flag{98b9aa1cf5d561ccfad8e41d99dcb555cee7002cc94bdf6c7806c1ac987ab567}
+## The idea
+Twelve photos from four sensor nodes secretly carry data inside their JPEG compression numbers (the DCT coefficients). 
+The task is to find the genuine 256-bit value, which is split into small fragments across the photos, and ignore the decoys.
+## Steps
+1. Read the hidden numbers. No JPEG library was available, so I wrote my own decoder(with help of ai) to read the DCT coefficients directly.
+2. Straighten each photo. Orientation comes from the sensor's gravity and flip readings, not EXIF. 
+  Rotating and flipping the coefficients correctly was confirmed by a hash that only matches in the right orientation.
+3. Learn the hiding method from the calibration photos. These three photos have a known message. 
+  I searched for the settings that reveal it, which gave three profiles (ALPHA, BETA, GAMMA). 
+  Each has its own secret and its own band of coefficients.
+4. Decode the gallery. The data is protected with error correction (Reed-Solomon) and encrypted.
+I used the calibration secrets plus each node's key to decrypt it, and applied the channel log's fixes for flipped bits
+and erased rows. Every record carries a checksum, so a wrong key can't pass.
+5. Pick the real records.
+   - The hidden values are split into batches, and each batch has a published fingerprint (a Merkle root).
+Only one set of four records per batch matched it. That is the true starting set.
+   - From there I followed the replacement journal. Only committed replacements before the cutoff count. 
+Aborted and deferred ones are ignored.
+   - That left 12 final records.
+6. Order them. I used the nodes' clock beacons to work out when each record was captured, and the causal 
+constraints settled the close calls. Each record holds 5 or 6 hex characters, and the 12 together make 64.
+7. Join the fragments in that order to get the flag above.
