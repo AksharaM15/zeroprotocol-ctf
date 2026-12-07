@@ -1,1 +1,21 @@
+# Seven Names One Hull - OSINT
 
+## What we get from the challenge files?
+
+1. START_HERE.txt - Contains the complete challenge instructions and flag format
+2. Two harbour photographs
+
+### Writeup – Seven Names, One Hull
+
+1. I compared both harbour photographs at full resolution and identified the target vessel using its permanent IMO number.
+2. I researched historical maritime records to find the vessel's seven names and arranged them in chronological order.
+3. I used the clues provided in the challenge to match all seven masks with their respective historical names.
+4. I solved the berth puzzle by checking the relationships between masks, seals and watches until I found the valid arrangement.
+5. I collected the required historical dates and vessel details, calculated the keys using the given formulas and extracted four characters from each seal's strip.
+6. Finally, I joined all seven extracted fragments in chronological order to obtain the flag.
+
+### Learnings
+
+- Improved ability to research and verify historical records.
+- Practised solving complex constraint-based logic puzzles.
+- Applying modular arithmetic and positional extraction to recover hidden information.
