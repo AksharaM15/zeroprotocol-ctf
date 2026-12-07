@@ -1,0 +1,17 @@
+##theapproach
+Overview
+ASTER chains four shared libraries (matrix, statistics, geometry, conversion) with mismatched revisions. 
+Wrong combinations still report "receipt SUCCESS", but leave memory in an inconsistent state.
+The goal is to find the one coherent run, dump its 160-byte memory arena, and use it to decrypt sealed_result.bin.
+1. Read the Ledger (interface_history.dat)
+   - Start with sample index 2.
+   - Choose each stage's revision using the low 2 bits (value & 3) of the previous stage's result.
+2. Trace the Revision Chain
+3. Dump the Memory Arena
+   - Replaced the four .so files with thin wrapper proxies to log calls and forward to the originals.
+   - Located the 160-byte arena at the start of the processor's state object and dumped it after conversion.
+4. Identify the Bridge Profile (B)
+   - Bridge 0: old 8-byte legacy conversion (the ledger's unverified "two registers" claim fails here).
+   - Bridge 1: 24-byte, three-field record (valid).
+5. Build the Witness and Decrypt
+   In decrypt do AES-256-GCM on sealed_result.bin with AAD "The Unwritten Return/v1"
