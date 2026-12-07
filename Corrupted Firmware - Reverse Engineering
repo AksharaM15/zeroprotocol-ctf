@@ -1,0 +1,19 @@
+# Corrupted Firmware
+
+## What we get from the challenge files?
+
+After extracting and reading the zip file, I found:
+
+1. firmware.elf/firmware.bin - Stripped ARM Cortex-M3 (Thumb-2) firmware for a TI Stellaris LM3S6965
+2. MEMORY_MAP.md, PERIPHERALS.md, PROTOCOL.md - Memory layout/MMIO register info & UART/TLV config frame format
+3. qemu.conf/run_qemu.sh - Config to launch QEMU lm3s6965evb machine
+4. TRANSCRIPT.txt - An example transcript showing some normal commands and then a couple of policy rejections (POLICY_LEN_LIMIT and RESTRICTED_TAG)
+
+## Approach
+
+1. Disassembled firmware.bin (Capstone, Thumb mode). Resync’d after literal pools and cross-referenced PC-rel loads to get the CFG2 “magic” number and CRC poly etc.
+2. Found the CFG <hex> handler – it checks the 12 bytes (magic/version/flags/payload_len) and CRC-16/CCITT-FALSE (using the 32-bit payload_len).
+3. Bug is that just prior to doing the policy audit call it does uxtb r1,r5 (ie chops the 32-bit payload_len down to 8-bits). The audit function then only looks at those first 8-bits for the ‘restricted’ tags (>=0x80).
+4. Real parser (staged immediately after) gets the full 32-bit len and parses all of it (including the 2 undocumented tags 0x90 (maint mode) and 0x91 (diag unlock code (3 + (SIM_MAGIC^0x19E7284E)).
+5. So created a frame where the payload_len % 256 was small and stuffed it with PADs (so the audit would see only that and pass). Then put in TAG 0x90=3 and TAG 0x91=0x4AAE6580 and zero-padded the rest up to the real payload_len.
+6. Installed qemu-system-arm, booted up firmware.elf and used pexpect to send CFG <hex>, COMMIT, DIAG and got GATE_STATE=UNLOCKED and read out DIAG_TOKEN.
