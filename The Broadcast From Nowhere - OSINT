@@ -1,0 +1,18 @@
+##theapproach
+We're given 12 text clues (A to L) across six image cards describing old BBC TV clips catalogued on 
+The TV Room's Rewind archive, plus a photo of a Space Shuttle landing. We need to pair the clues into 6 clips, 
+pull specific details from the archive and NASA records, verify 24 statements, and SHA-256 the formatted answers for the flag.
+1. Pair the 12 clues into 6 clips:
+Searching the Rewind archive by clue details matched each clue with its partner from the same 
+broadcast.This gave 6 clips 
+2. Extract archive details:-
+From each clip's archive page, I pulled the requested event timestamps, promoted programme titles, credited announcers, and dates.
+3. Identify the Space Shuttle photo:
+Matching file size and dimensions on Wikimedia and NASA's 40th-anniversary article identified the photo as Columbia's 
+first landing (NASA photo S81-30746).finding the dteails form online articles........
+4. Watch the timezone trap:
+The 14 April 1981 clip has a 6:55pm junction during UK summer time (17:55 UTC). 
+5. Check the 24 claims and hash:
+I marked all 24 statements as true, false, or unknown against the archive and NASA source.
+Formatting every answer into the required line-by-line text and taking the SHA-256 gives the flag.
+
