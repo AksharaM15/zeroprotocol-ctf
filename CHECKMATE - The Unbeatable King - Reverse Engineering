@@ -1,0 +1,19 @@
+# CHECKMATE - The unbeatable king - Reverse Engineering
+
+## Challenge description
+
+Offline chess binary (checkmate + stockfish) that claims no human can beat it, which  gives a static key on defeat.
+
+## Approach
+
+The SERVICE-CARD.txt hints a mentioned Backdoor:
+KNG-32: board-probe bridge commissioned for revision 3 result dispatch
+Merit indicator: king not in check
+- Recon:
+The stripped checkmate reveals 3 undocumented commands: service legacy, service arm KNG-32, service probe.
+- Exploitation:
+Running the BINARY and putting the hidden cmd in sequence gives out the flag.
+
+## What I learnt
+
+- The concept of decoy flags
